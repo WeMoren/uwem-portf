@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://uwem-portf.vercel.app/sitemap-index.xml
