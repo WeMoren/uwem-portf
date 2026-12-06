@@ -1,0 +1,99 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalUrl?: string;
+  ogImage?: string;
+}
+
+const {
+  title = 'Uwem Umoren | Full-Stack Web Application Developer',
+  description = 'Uwem Umoren is a Full-Stack Web Application Developer building modern web applications, SaaS products, responsive websites, REST APIs and database-driven platforms.',
+  canonicalUrl,
+  ogImage = '/images/social-preview.png',
+} = Astro.props;
+
+const pageTitle = title.includes('Uwem Umoren')
+  ? title
+  : `${title} | Uwem Umoren`;
+
+const socialImage = ogImage && Astro.site
+  ? new URL(ogImage, Astro.site).href
+  : undefined;
+---
+
+<!doctype html>
+<html lang="en-NG">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#0A0F24" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <link rel="alternate icon" type="image/png" href="/favicon.ico" />
+
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Uwem Umoren" />
+
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Uwem Umoren",
+      "jobTitle": "Full-Stack Web Application Developer",
+      "description": "Full-Stack Web Application Developer building modern web applications, SaaS products, responsive websites, REST APIs and database-driven platforms.",
+      "url": Astro.site?.toString(),
+      "image": Astro.site ? new URL("/images/profile.png", Astro.site).href : undefined,
+      "sameAs": [
+        "https://github.com/WeMoren",
+        "https://x.com/WeMoren",
+        "https://www.facebook.com/profile.php?id=61594163518397"
+      ],
+      "knowsAbout": [
+        "Frontend Development",
+        "React",
+        "Astro",
+        "JavaScript",
+        "Node.js",
+        "Express",
+        "PostgreSQL",
+        "REST APIs",
+        "SaaS Development",
+        "Web Application Development"
+      ]
+    })} />
+
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_NG" />
+    <meta property="og:site_name" content="Uwem Umoren" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+    {socialImage && <meta property="og:image" content={socialImage} />}
+
+    <meta name="twitter:card" content={socialImage ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:site" content="@WeMoren" />
+    {socialImage && <meta name="twitter:image" content={socialImage} />}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <slot name="head" />
+  </head>
+
+  <body>
+    <slot />
+  </body>
+</html>
