@@ -14,7 +14,7 @@ const highlights = [
   },
   {
     icon: Layers3,
-    title: 'End-to-End Solutions',
+    title: 'End-to-End Product Development',
     description: 'Connecting every layer to deliver complete, functional applications.',
   },
 ];
@@ -34,20 +34,21 @@ const About = () => {
         <div className="about-content">
           <div className="about-copy">
             <p className="about-intro">
-              I'm a Full-Stack Web Application Developer who enjoys turning
-              ideas into useful, well-built digital experiences.
+              I'm a Nigeria-based Full-Stack Web Application Developer focused
+              on building modern web applications, SaaS products and responsive
+              websites.
             </p>
 
             <p>
-              My work spans both frontend and backend development. I build
-              interfaces that are intuitive and responsive, alongside the
-              server-side logic, APIs and databases that power them.
+              My development work spans frontend engineering with HTML, CSS,
+              JavaScript, React and Astro, as well as backend development with
+              Node.js, Express, REST APIs and PostgreSQL.
             </p>
 
             <p>
-              I approach development with the bigger picture in mind —
-              understanding the problem, choosing practical technologies and
-              bringing the different parts of an application together.
+              I enjoy building complete digital products — combining intuitive
+              user interfaces, reliable application logic and structured
+              databases to solve practical problems for businesses and users.
             </p>
 
             <a href="#contact" className="about-link">

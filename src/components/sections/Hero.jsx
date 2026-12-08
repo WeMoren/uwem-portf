@@ -23,11 +23,13 @@ const Hero = () => {
           </h1>
 
           <p className="hero-description">
-            I'm <strong>Uwem Umoren</strong>, a Full-Stack Web Application
-            Developer passionate about building complete digital products.
-            From intuitive frontend experiences to robust backend systems,
-            APIs and databases, I bring ideas to life through code.
-          </p>
+            I'm <strong>Uwem Umoren</strong>, a Nigeria-based Full-Stack Web
+            Application Developer building modern web applications, SaaS
+            products and responsive websites. I work across frontend
+            development with JavaScript and React, and backend development
+            with Node.js, Express, REST APIs and PostgreSQL to create
+            functional digital products.
+        </p>
 
           <p className="hero-slogan">
             "Every line of code I write brings me closer to building

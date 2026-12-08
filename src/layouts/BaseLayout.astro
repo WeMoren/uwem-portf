@@ -49,31 +49,58 @@ const socialImage = ogImage && Astro.site
     {canonical && <link rel="canonical" href={canonical} />}
 
     <script type="application/ld+json" set:html={JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Uwem Umoren",
-      "jobTitle": "Full-Stack Web Application Developer",
-      "description": "Full-Stack Web Application Developer building modern web applications, SaaS products, responsive websites, REST APIs and database-driven platforms.",
-      "url": Astro.site?.toString(),
-      "image": Astro.site ? new URL("/images/profile.png", Astro.site).href : undefined,
-      "sameAs": [
-        "https://github.com/WeMoren",
-        "https://x.com/WeMoren",
-        "https://www.facebook.com/profile.php?id=61594163518397"
-      ],
-      "knowsAbout": [
-        "Frontend Development",
-        "React",
-        "Astro",
-        "JavaScript",
-        "Node.js",
-        "Express",
-        "PostgreSQL",
-        "REST APIs",
-        "SaaS Development",
-        "Web Application Development"
-      ]
-    })} />
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": `${Astro.site}#person`,
+  "name": "Uwem Umoren",
+  "url": Astro.site?.toString(),
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": canonical
+  },
+  "image": Astro.site
+    ? new URL("/images/profile.png", Astro.site).href
+    : undefined,
+  "jobTitle": "Full-Stack Web Application Developer",
+  "worksFor": {
+  "@type": "Organization",
+  "@id": "https://wemoren.com.ng/#organization",
+  "name": "WeMoren Web Services",
+  "url": "https://wemoren.com.ng/"
+},
+  "description": "Full-Stack Web Application Developer building modern web applications, SaaS products, responsive websites, REST APIs and database-driven platforms.",
+  "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "NG"
+  },
+  "hasOccupation": {
+    "@type": "Occupation",
+    "name": "Full-Stack Web Application Developer",
+    "occupationLocation": {
+      "@type": "Country",
+      "name": "Nigeria"
+    }
+  },
+  "sameAs": [
+    "https://github.com/WeMoren",
+    "https://x.com/WeMoren",
+    "https://www.facebook.com/profile.php?id=61594163518397"
+  ],
+  "knowsAbout": [
+    "Frontend Development",
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "React",
+    "Astro",
+    "Node.js",
+    "Express",
+    "PostgreSQL",
+    "REST APIs",
+    "SaaS Development",
+    "Web Application Development"
+  ]
+})} />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_NG" />

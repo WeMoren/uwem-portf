@@ -78,7 +78,8 @@ const Projects = () => {
               </span>
               <h3>WWS-EduSuite</h3>
               <p className="featured-project-tagline">
-                An integrated SaaS platform for modern school management.
+                A full-stack school management SaaS application for academic
+                administration, student records and school financial operations.
               </p>
             </div>
 
@@ -88,11 +89,10 @@ const Projects = () => {
           </div>
 
           <p className="featured-project-description">
-            WWS-EduSuite is a full-stack, subscription-based school
-            management SaaS platform designed to help schools manage
-            academic administration, student records, results,
-            performance analytics and financial operations through
-            one connected application.
+            WWS-EduSuite is a multi-tenant school management SaaS application
+            designed to help schools manage academic administration, student
+            records, examination results, performance analytics and financial
+            operations through one connected platform.
           </p>
 
           <button
