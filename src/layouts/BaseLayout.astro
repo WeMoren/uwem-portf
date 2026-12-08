@@ -6,6 +6,7 @@ interface Props {
   description?: string;
   canonicalUrl?: string;
   ogImage?: string;
+  ogType?: string;
 }
 
 const {
@@ -13,6 +14,7 @@ const {
   description = 'Uwem Umoren is a Full-Stack Web Application Developer building modern web applications, SaaS products, responsive websites, REST APIs and database-driven platforms.',
   canonicalUrl,
   ogImage = '/images/social-preview.png',
+  ogType = 'website',
 } = Astro.props;
 
 const pageTitle = title.includes('Uwem Umoren')
@@ -102,7 +104,7 @@ const socialImage = ogImage && Astro.site
   ]
 })} />
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:locale" content="en_NG" />
     <meta property="og:site_name" content="Uwem Umoren" />
     <meta property="og:title" content={pageTitle} />

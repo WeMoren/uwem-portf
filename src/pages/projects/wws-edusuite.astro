@@ -1,0 +1,436 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/layout/Navbar.jsx';
+import Footer from '../../components/layout/Footer.jsx';
+import './wws-edusuite.css';
+
+const title = 'WWS-EduSuite — School Management SaaS Case Study';
+const description =
+  'Explore how Uwem Umoren designed and developed WWS-EduSuite, a multi-tenant school management SaaS application using React, Node.js, Express and PostgreSQL.';
+
+const screenshots = [
+  {
+    src: '/images/projects/wws-edusuite/academic-analytics.png',
+    alt: 'WWS-EduSuite academic analytics interface showing school performance insights',
+    title: 'Academic Analytics',
+    description: 'An overview of academic performance and school-level insights.',
+  },
+  {
+    src: '/images/projects/wws-edusuite/accountant-dashboard.png',
+    alt: 'WWS-EduSuite accountant dashboard for school financial operations',
+    title: 'Financial Operations',
+    description: 'A dedicated workspace for school accounting activities.',
+  },
+  {
+    src: '/images/projects/wws-edusuite/subscriptions.png',
+    alt: 'WWS-EduSuite subscription management interface',
+    title: 'Subscription Management',
+    description: 'Platform subscription status and management workflows.',
+  },
+];
+
+const technologies = [
+  'React',
+  'Vite',
+  'JavaScript',
+  'CSS',
+  'Node.js',
+  'Express',
+  'PostgreSQL',
+  'REST APIs',
+  'Paystack',
+];
+
+const softwareSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'WWS-EduSuite',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web',
+  description:
+    'A multi-tenant school management SaaS application for academic administration, student records, examination results, analytics and school financial operations.',
+  author: {
+    '@type': 'Person',
+    name: 'Uwem Umoren',
+    url: 'https://uwem-portf.vercel.app/',
+  },
+  programmingLanguage: [
+    'JavaScript',
+    'SQL',
+  ],
+  url: 'https://uwem-portf.vercel.app/projects/wws-edusuite',
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalUrl="/projects/wws-edusuite"
+  ogImage="/images/projects/wws-edusuite/dashboard.png"
+  ogType="article"
+>
+  <Fragment slot="head">
+    <meta property="og:image:alt" content="WWS-EduSuite school management dashboard" />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(softwareSchema)}
+    />
+  </Fragment>
+
+  <Navbar client:load isProjectPage={true} />
+
+  <main class="case-study">
+    <section class="case-hero">
+      <div class="container">
+        <a class="case-back-link" href="/#projects">
+          <span aria-hidden="true">←</span>
+          Back to selected work
+        </a>
+
+        <div class="case-hero-content">
+          <div class="case-hero-copy">
+            <span class="section-label">FEATURED PRODUCT / CASE STUDY</span>
+
+            <h1>
+              WWS-EduSuite
+              <span>School Management SaaS</span>
+            </h1>
+
+            <p class="case-hero-description">
+              Bringing school administration, academic management and
+              financial operations together in one connected platform.
+            </p>
+
+            <div class="case-hero-meta">
+              <span class="case-status">Not publicly deployed</span>
+              <span>Full-Stack Development</span>
+              <span>Web Application</span>
+            </div>
+          </div>
+
+          <div class="case-hero-visual">
+            <img
+              src="/images/projects/wws-edusuite/dashboard.png"
+              alt="WWS-EduSuite main school management dashboard"
+              fetchpriority="high"
+            />
+            <span class="case-image-label">Platform Dashboard</span>
+          </div>
+        </div>
+
+        <div class="case-summary">
+          <div>
+            <span class="case-summary-label">PRODUCT TYPE</span>
+            <strong>Multi-tenant SaaS</strong>
+          </div>
+          <div>
+            <span class="case-summary-label">MY ROLE</span>
+            <strong>Full-Stack Developer</strong>
+          </div>
+          <div>
+            <span class="case-summary-label">FRONTEND</span>
+            <strong>React + Vite</strong>
+          </div>
+          <div>
+            <span class="case-summary-label">BACKEND</span>
+            <strong>Node.js + PostgreSQL</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container case-content-grid">
+        <div class="case-section-heading">
+          <span class="section-label">01 / OVERVIEW</span>
+          <h2>One platform for managing school operations.</h2>
+        </div>
+
+        <div class="case-section-body">
+          <p>
+            WWS-EduSuite is a multi-tenant school management SaaS application
+            designed to help schools manage essential administrative and
+            academic activities through a connected digital platform.
+          </p>
+          <p>
+            The application brings together student records, academic
+            administration, examination results, performance analytics and
+            financial operations. Its role-based workflows provide different
+            school personnel with access to the tools relevant to their
+            responsibilities.
+          </p>
+          <p>
+            The goal was to build a structured, maintainable application that
+            supports the day-to-day processes of a school while providing a
+            foundation for a subscription-based software product.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section case-section-alt">
+      <div class="container">
+        <div class="case-section-heading case-heading-wide">
+          <span class="section-label">02 / PRODUCT MODULES</span>
+          <h2>Connected workflows for different school responsibilities.</h2>
+          <p>
+            The platform is organised around practical school operations,
+            with role-based access and dedicated interfaces for key users.
+          </p>
+        </div>
+
+        <div class="case-feature-grid">
+          <article class="case-feature">
+            <span class="case-feature-number">01</span>
+            <h3>Student Records</h3>
+            <p>
+              Manage student information and maintain organised records
+              within the school's administrative workflow.
+            </p>
+          </article>
+
+          <article class="case-feature">
+            <span class="case-feature-number">02</span>
+            <h3>Academic Administration</h3>
+            <p>
+              Support academic setup and the organisation of sessions,
+              terms, subjects and academic levels.
+            </p>
+          </article>
+
+          <article class="case-feature">
+            <span class="case-feature-number">03</span>
+            <h3>Examinations & Results</h3>
+            <p>
+              Provide examination and result-management workflows with
+              role-based authorisation.
+            </p>
+          </article>
+
+          <article class="case-feature">
+            <span class="case-feature-number">04</span>
+            <h3>Academic Analytics</h3>
+            <p>
+              Bring academic performance information together to support
+              monitoring and informed school decisions.
+            </p>
+          </article>
+
+          <article class="case-feature">
+            <span class="case-feature-number">05</span>
+            <h3>Financial Operations</h3>
+            <p>
+              Provide dedicated interfaces and workflows for school
+              financial administration.
+            </p>
+          </article>
+
+          <article class="case-feature">
+            <span class="case-feature-number">06</span>
+            <h3>Subscription Management</h3>
+            <p>
+              Support the SaaS business model through platform subscription
+              management and payment workflows.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container">
+        <div class="case-section-heading case-heading-wide">
+          <span class="section-label">03 / PRODUCT INTERFACE</span>
+          <h2>A closer look at the application.</h2>
+          <p>
+            Selected screenshots from the actual WWS-EduSuite interface.
+            These show different parts of the platform and its user workflows.
+          </p>
+        </div>
+
+        <div class="case-gallery">
+          {screenshots.map((screenshot, index) => (
+            <figure class="case-gallery-item">
+              <a
+                href={screenshot.src}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Open full-size ${screenshot.title} screenshot`}
+              >
+                <img
+                  src={screenshot.src}
+                  alt={screenshot.alt}
+                  loading="lazy"
+                />
+                <span class="case-gallery-open">View full image ↗</span>
+              </a>
+              <figcaption>
+                <span>0{index + 1}</span>
+                <div>
+                  <strong>{screenshot.title}</strong>
+                  <p>{screenshot.description}</p>
+                </div>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section case-section-alt">
+      <div class="container case-content-grid">
+        <div class="case-section-heading">
+          <span class="section-label">04 / TECHNICAL ARCHITECTURE</span>
+          <h2>Built across the frontend, backend and data layers.</h2>
+        </div>
+
+        <div class="case-section-body">
+          <p>
+            WWS-EduSuite uses a React frontend built with Vite, supported by
+            a Node.js and Express backend. The application communicates
+            through REST APIs, with PostgreSQL providing the relational
+            data layer.
+          </p>
+
+          <div class="architecture-flow" aria-label="Application architecture">
+            <div>
+              <span>01</span>
+              <strong>Frontend</strong>
+              <p>React + Vite</p>
+            </div>
+            <span class="architecture-arrow" aria-hidden="true">→</span>
+            <div>
+              <span>02</span>
+              <strong>Backend</strong>
+              <p>Node.js + Express</p>
+            </div>
+            <span class="architecture-arrow" aria-hidden="true">→</span>
+            <div>
+              <span>03</span>
+              <strong>Database</strong>
+              <p>PostgreSQL</p>
+            </div>
+          </div>
+
+          <p>
+            The application also integrates Paystack for subscription
+            payments, keeping the platform's subscription billing workflow
+            distinct from school fee management.
+          </p>
+
+          <h3 class="case-subheading">Technology stack</h3>
+          <div class="case-tech-list">
+            {technologies.map((technology) => (
+              <span>{technology}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container case-content-grid">
+        <div class="case-section-heading">
+          <span class="section-label">05 / MY CONTRIBUTION</span>
+          <h2>From interface development to backend implementation.</h2>
+        </div>
+
+        <div class="case-section-body">
+          <p>
+            I worked across the application as a full-stack developer,
+            contributing to the frontend experience, backend functionality,
+            API integration and database structure.
+          </p>
+
+          <ul class="case-contribution-list">
+            <li>
+              <strong>Frontend engineering</strong>
+              <span>
+                Built application interfaces and responsive layouts using
+                React, JavaScript and CSS.
+              </span>
+            </li>
+            <li>
+              <strong>Backend development</strong>
+              <span>
+                Implemented server-side application functionality with
+                Node.js and Express.
+              </span>
+            </li>
+            <li>
+              <strong>API development</strong>
+              <span>
+                Developed REST API workflows connecting the frontend and
+                backend application layers.
+              </span>
+            </li>
+            <li>
+              <strong>Database implementation</strong>
+              <span>
+                Worked with PostgreSQL to support the application's
+                structured data requirements.
+              </span>
+            </li>
+            <li>
+              <strong>Subscription workflows</strong>
+              <span>
+                Implemented subscription-management functionality and
+                payment integration for the SaaS platform.
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section case-section-alt">
+      <div class="container case-content-grid">
+        <div class="case-section-heading">
+          <span class="section-label">06 / ENGINEERING FOCUS</span>
+          <h2>More than getting the interface to work.</h2>
+        </div>
+
+        <div class="case-section-body">
+          <p>
+            Developing a multi-tenant school management application involves
+            more than building individual screens. The platform needs
+            consistent workflows, appropriate access boundaries and
+            dependable communication between its application layers.
+          </p>
+          <p>
+            Important engineering considerations included role-based
+            permissions, separation of school data, academic workflows,
+            subscription states and the integration of frontend and backend
+            functionality.
+          </p>
+          <p>
+            Working on WWS-EduSuite has given me practical experience in
+            developing a substantial SaaS product and thinking through how
+            its different parts operate as one application.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-cta">
+      <div class="container">
+        <span class="section-label">HAVE A PROJECT IN MIND?</span>
+        <h2>Let's build something meaningful.</h2>
+        <p>
+          I'm interested in building useful web applications, SaaS products
+          and digital experiences that solve real problems.
+        </p>
+        <div class="case-cta-actions">
+          <a class="case-primary-link" href="/#contact">
+            Discuss a project <span aria-hidden="true">↗</span>
+          </a>
+          <a class="case-secondary-link" href="/#projects">
+            Explore more work
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer isProjectPage={true} />
+</BaseLayout>

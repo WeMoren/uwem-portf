@@ -166,9 +166,14 @@ const Projects = () => {
 
           <div className="featured-project-footer">
             <span>Full-stack web application development</span>
-            <a href="#contact" className="project-contact-link">
-              Discuss a project <ArrowUpRight size={18} />
-            </a>
+            <div className="featured-project-links">
+              <a href="/projects/wws-edusuite" className="project-contact-link">
+                View case study <ArrowUpRight size={18} />
+              </a>
+              <a href="#contact" className="project-contact-link">
+                Discuss a project <ArrowUpRight size={18} />
+              </a>
+            </div>
           </div>
         </article>
       </div>

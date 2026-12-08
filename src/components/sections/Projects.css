@@ -205,6 +205,22 @@
   font-size: 0.82rem;
 }
 
+.featured-project-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 24px;
+}
+
+@media (max-width: 560px) {
+  .featured-project-links {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+}
+
 .project-contact-link {
   display: inline-flex;
   align-items: center;

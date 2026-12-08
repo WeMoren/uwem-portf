@@ -22,15 +22,16 @@ const whatsappMessage = encodeURIComponent(
 
 const whatsappUrl = `https://wa.me/2349022865280?text=${whatsappMessage}`;
 
-const Footer = () => {
+const Footer = ({ isProjectPage = false }) => {
   const currentYear = new Date().getFullYear();
+  const getHref = (href) => isProjectPage ? `/${href}` : href;
 
   return (
     <footer className="site-footer">
       <div className="container">
         <div className="footer-main">
           <div className="footer-brand">
-            <a href="#home" className="footer-wordmark">
+            <a href={getHref('#home')} className="footer-wordmark">
               Uwem<span>.</span>
             </a>
 
@@ -48,7 +49,7 @@ const Footer = () => {
             <h3>Explore</h3>
             <nav aria-label="Footer navigation">
               {navigation.map(({ label, href }) => (
-                <a href={href} key={label}>
+                <a href={getHref(href)} key={label}>
                   {label}
                   <ArrowUpRight size={13} />
                 </a>
@@ -110,8 +111,9 @@ const Footer = () => {
             Designed & built with care <span>·</span> Astro & React
           </p>
 
-          <a href="#home" className="footer-back-top">
-            Back to top <ArrowUp size={15} />
+          <a href={getHref('#home')} className="footer-back-top">
+            {isProjectPage ? 'Back to home' : 'Back to top'}
+            <ArrowUp size={15} />
           </a>
         </div>
       </div>

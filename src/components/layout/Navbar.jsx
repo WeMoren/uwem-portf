@@ -10,15 +10,16 @@ const navLinks = [
   { label: 'Contact', href: '#contact' },
 ];
 
-const Navbar = () => {
+const Navbar = ({ isProjectPage = false }) => {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const closeMenu = () => setMenuOpen(false);
+  const getHref = (href) => isProjectPage ? `/${href}` : href;
 
   return (
     <header className="site-header">
       <nav className="navbar container" aria-label="Main navigation">
-        <a className="navbar-brand" href="#home" onClick={closeMenu}>
+        <a className="navbar-brand" href={getHref('#home')} onClick={closeMenu}>
           Uwem Umoren<span>.</span>
         </a>
 
@@ -40,14 +41,14 @@ const Navbar = () => {
           <ul className="navbar-links">
             {navLinks.map((link) => (
               <li key={link.href}>
-                <a href={link.href} onClick={closeMenu}>
+                <a href={getHref(link.href)} onClick={closeMenu}>
                   {link.label}
                 </a>
               </li>
             ))}
           </ul>
 
-          <a className="navbar-cta" href="#contact" onClick={closeMenu}>
+          <a className="navbar-cta" href={getHref('#contact')} onClick={closeMenu}>
             Let's Talk <ArrowUpRight size={17} />
           </a>
         </div>
