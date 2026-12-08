@@ -19,7 +19,7 @@ const Hero = () => {
 
           <h1>
             Building digital products
-            <span> that solve real problems.</span>
+            <span> that solve real problem.</span>
           </h1>
 
           <p className="hero-description">
