@@ -33,6 +33,7 @@ const projectTypes = [
   'Web Application',
   'SaaS Product',
   'Business Website',
+  'Google Business Profile Management',
   'Portfolio Website',
   'Frontend Development',
   'Other / Collaboration',
