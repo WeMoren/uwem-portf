@@ -2,7 +2,7 @@ import {
   Code2,
   Layers3,
   Globe2,
-  Database,
+  Store,
   Workflow,
   MonitorSmartphone,
 } from 'lucide-react';
@@ -48,6 +48,19 @@ const services = [
       'SEO-friendly website structure',
     ],
   },
+  {
+    number: '04',
+    icon: Store,
+    title: 'Google Business Profile Management',
+    description:
+      'Helping businesses establish and manage a professional presence on Google Search and Maps, with or without a website.',
+    features: [
+      'Google Business Profile setup and claiming',
+      'Business information and category optimisation',
+      'Photos, services and opening hours updates',
+      'Verification and customer review guidance',
+    ],
+  },
 ];
 
 const Services = () => {
@@ -61,9 +74,9 @@ const Services = () => {
             <span> digital products.</span>
           </h2>
           <p>
-            From complete web applications to modern websites, I build
-            digital experiences that help businesses solve problems
-            and move forward.
+            From complete web applications to modern websites and business
+            visibility solutions, I help businesses solve problems and grow
+            through technology.
           </p>
         </div>
 
