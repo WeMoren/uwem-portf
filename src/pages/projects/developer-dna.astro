@@ -1,0 +1,396 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/layout/Navbar.jsx';
+import Footer from '../../components/layout/Footer.jsx';
+import './wws-edusuite.css';
+
+const title = 'Developer DNA — Developer Tool Case Study';
+const description =
+  'Explore Developer DNA, a GitHub-powered developer tool built with React to explore developer profiles, analyse repositories and compare developer accounts.';
+
+const liveUrl = 'https://developer-dna-tau.vercel.app/';
+
+const technologies = [
+  'React',
+  'JavaScript',
+  'CSS',
+  'GitHub REST API',
+  'Vite',
+];
+
+const softwareSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Developer DNA',
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'Web',
+  description:
+    'A developer tool that uses GitHub data to explore developer profiles, inspect repositories and compare developer accounts.',
+  author: {
+    '@type': 'Person',
+    name: 'Uwem Umoren',
+    url: 'https://uwem-portf.vercel.app/',
+  },
+  programmingLanguage: 'JavaScript',
+  url: 'https://developer-dna-tau.vercel.app/',
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalUrl="/projects/developer-dna"
+  ogImage="/images/projects/developer-dna.webp"
+  ogType="article"
+>
+  <Fragment slot="head">
+    <meta
+      property="og:image:alt"
+      content="Developer DNA GitHub developer insights application"
+    />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(softwareSchema)}
+    />
+  </Fragment>
+
+  <Navbar client:load isProjectPage={true} />
+
+  <main class="case-study">
+    <section class="case-hero">
+      <div class="container">
+        <a class="case-back-link" href="/#projects">
+          <span aria-hidden="true">←</span>
+          Back to selected work
+        </a>
+
+        <div class="case-hero-content">
+          <div class="case-hero-copy">
+            <span class="section-label">DEVELOPER TOOL / CASE STUDY</span>
+
+            <h1>
+              Developer DNA
+              <span>Explore. Analyse. Compare.</span>
+            </h1>
+
+            <p class="case-hero-description">
+              A GitHub-powered application that turns developer profile
+              and repository data into useful insights through one
+              interactive interface.
+            </p>
+
+            <div class="case-hero-meta">
+              <span class="case-status">Live Application</span>
+              <span>Frontend Development</span>
+              <span>Codyza Bounty Project</span>
+            </div>
+
+            <div class="case-cta-actions">
+              <a
+                class="case-primary-link"
+                href={liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Visit Live Website <span aria-hidden="true">↗</span>
+              </a>
+              <a class="case-secondary-link" href="/#contact">
+                Discuss a project
+              </a>
+            </div>
+          </div>
+
+          <div class="case-hero-visual">
+            <img
+              src="/images/projects/developer-dna.webp"
+              alt="Full-page preview of the Developer DNA application"
+              fetchpriority="high"
+            />
+            <span class="case-image-label">Developer DNA Interface</span>
+          </div>
+        </div>
+
+        <div class="case-summary">
+          <div>
+            <span class="case-summary-label">PROJECT TYPE</span>
+            <strong>Developer Tool</strong>
+          </div>
+          <div>
+            <span class="case-summary-label">MY ROLE</span>
+            <strong>Frontend Developer</strong>
+          </div>
+          <div>
+            <span class="case-summary-label">FRAMEWORK</span>
+            <strong>React + Vite</strong>
+          </div>
+          <div>
+            <span class="case-summary-label">DATA SOURCE</span>
+            <strong>GitHub REST API</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container case-content-grid">
+        <div class="case-section-heading">
+          <span class="section-label">01 / OVERVIEW</span>
+          <h2>Making developer activity easier to explore.</h2>
+        </div>
+
+        <div class="case-section-body">
+          <p>
+            Developer DNA is an interactive developer tool built around
+            GitHub data. It allows users to explore developer profiles
+            and repository information through a single interface.
+          </p>
+          <p>
+            The application was developed as part of a Codyza bounty,
+            with the goal of turning publicly available GitHub information
+            into a more accessible and useful developer experience.
+          </p>
+          <p>
+            Instead of manually navigating different GitHub pages,
+            users can enter a username and explore relevant profile
+            and repository information from the application.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section case-section-alt">
+      <div class="container">
+        <div class="case-section-heading case-heading-wide">
+          <span class="section-label">02 / APPLICATION FEATURES</span>
+          <h2>Useful insights from GitHub data.</h2>
+          <p>
+            The application brings together developer discovery,
+            repository exploration and profile comparison.
+          </p>
+        </div>
+
+        <div class="case-feature-grid">
+          <article class="case-feature">
+            <span class="case-feature-number">01</span>
+            <h3>Developer Search</h3>
+            <p>
+              Search for a GitHub user by username and retrieve
+              their available public profile information.
+            </p>
+          </article>
+
+          <article class="case-feature">
+            <span class="case-feature-number">02</span>
+            <h3>Profile Insights</h3>
+            <p>
+              Present relevant information from a developer's
+              GitHub profile in an organised interface.
+            </p>
+          </article>
+
+          <article class="case-feature">
+            <span class="case-feature-number">03</span>
+            <h3>Repository Exploration</h3>
+            <p>
+              Retrieve and display repository information to help
+              users explore a developer's public work.
+            </p>
+          </article>
+
+          <article class="case-feature">
+            <span class="case-feature-number">04</span>
+            <h3>Profile Comparison</h3>
+            <p>
+              Compare developer profiles to make differences
+              in their available GitHub information easier to see.
+            </p>
+          </article>
+
+          <article class="case-feature">
+            <span class="case-feature-number">05</span>
+            <h3>API Integration</h3>
+            <p>
+              Connect the interface to GitHub's API to retrieve
+              live public developer and repository data.
+            </p>
+          </article>
+
+          <article class="case-feature">
+            <span class="case-feature-number">06</span>
+            <h3>Interactive Experience</h3>
+            <p>
+              Use responsive interface components and clear
+              feedback to make the application easier to use.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container case-content-grid">
+        <div class="case-section-heading">
+          <span class="section-label">03 / TECHNICAL IMPLEMENTATION</span>
+          <h2>Connecting a React interface to GitHub data.</h2>
+        </div>
+
+        <div class="case-section-body">
+          <p>
+            Developer DNA uses React to manage its interactive interface
+            and application state. GitHub's REST API provides the public
+            profile and repository data displayed by the application.
+          </p>
+
+          <div class="architecture-flow" aria-label="Application data flow">
+            <div>
+              <span>01</span>
+              <strong>User Input</strong>
+              <p>GitHub Username</p>
+            </div>
+            <span class="architecture-arrow" aria-hidden="true">→</span>
+            <div>
+              <span>02</span>
+              <strong>API Request</strong>
+              <p>GitHub REST API</p>
+            </div>
+            <span class="architecture-arrow" aria-hidden="true">→</span>
+            <div>
+              <span>03</span>
+              <strong>Interface</strong>
+              <p>Profile & Repositories</p>
+            </div>
+          </div>
+
+          <p>
+            The application processes the retrieved information and
+            presents it through reusable interface components, allowing
+            users to explore and compare developer data.
+          </p>
+
+          <h3 class="case-subheading">Technology stack</h3>
+          <div class="case-tech-list">
+            {technologies.map((technology) => (
+              <span>{technology}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section case-section-alt">
+      <div class="container case-content-grid">
+        <div class="case-section-heading">
+          <span class="section-label">04 / MY CONTRIBUTION</span>
+          <h2>Building an interactive tool around real developer data.</h2>
+        </div>
+
+        <div class="case-section-body">
+          <p>
+            I developed the application frontend, integrated GitHub data
+            retrieval and implemented the features that allow users
+            to explore and compare developer profiles.
+          </p>
+
+          <ul class="case-contribution-list">
+            <li>
+              <strong>Frontend development</strong>
+              <span>
+                Built the application interface using React,
+                JavaScript and CSS.
+              </span>
+            </li>
+            <li>
+              <strong>GitHub API integration</strong>
+              <span>
+                Connected the application to GitHub's REST API
+                to retrieve public developer information.
+              </span>
+            </li>
+            <li>
+              <strong>Profile exploration</strong>
+              <span>
+                Implemented the search and presentation of
+                developer profile information.
+              </span>
+            </li>
+            <li>
+              <strong>Repository insights</strong>
+              <span>
+                Developed the interface for exploring repository
+                information returned by the API.
+              </span>
+            </li>
+            <li>
+              <strong>Profile comparison</strong>
+              <span>
+                Implemented functionality for comparing
+                developer profiles.
+              </span>
+            </li>
+            <li>
+              <strong>Deployment</strong>
+              <span>
+                Published the application online for public access
+                and demonstration.
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container case-content-grid">
+        <div class="case-section-heading">
+          <span class="section-label">05 / ENGINEERING FOCUS</span>
+          <h2>Making external data useful through good interface design.</h2>
+        </div>
+
+        <div class="case-section-body">
+          <p>
+            Working with an external API requires more than making
+            a successful request. The application also needs to manage
+            user input, loading states, returned data and errors.
+          </p>
+          <p>
+            An important part of the implementation was connecting
+            the API responses to the interface in a way that keeps
+            the experience understandable and interactive.
+          </p>
+          <p>
+            Developer DNA provided practical experience in API-driven
+            frontend development, state management and building
+            a useful tool around an external data source.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-cta">
+      <div class="container">
+        <span class="section-label">EXPLORE THE PROJECT</span>
+        <h2>Explore Developer DNA.</h2>
+        <p>
+          Visit the live application to search developer profiles,
+          explore repositories and compare GitHub accounts.
+        </p>
+
+        <div class="case-cta-actions">
+          <a
+            class="case-primary-link"
+            href={liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Visit Live Website <span aria-hidden="true">↗</span>
+          </a>
+          <a class="case-secondary-link" href="/#projects">
+            Explore more work
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer isProjectPage={true} />
+</BaseLayout>

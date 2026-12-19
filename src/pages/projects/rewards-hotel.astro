@@ -1,0 +1,337 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/layout/Navbar.jsx';
+import Footer from '../../components/layout/Footer.jsx';
+import './wws-edusuite.css';
+
+const title = 'Rewards Hotel — Hospitality Website Case Study';
+const description =
+  'Explore a responsive hospitality website concept developed for Rewards Hotel, featuring hotel information, accommodation presentation and a WhatsApp enquiry experience.';
+
+const liveUrl = 'https://rewards-hotel.vercel.app/';
+
+const technologies = [
+  'React',
+  'Vite',
+  'JavaScript',
+  'CSS',
+];
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Rewards Hotel Website Concept',
+  url: liveUrl,
+  description:
+    'A responsive hospitality website concept for presenting hotel accommodation, facilities and guest enquiries.',
+  author: {
+    '@type': 'Person',
+    name: 'Uwem Umoren',
+    url: 'https://uwem-portf.vercel.app/',
+  },
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalUrl="/projects/rewards-hotel"
+  ogImage="/images/projects/rewards-hotel.webp"
+  ogType="article"
+>
+  <Fragment slot="head">
+    <meta
+      property="og:image:alt"
+      content="Rewards Hotel website concept"
+    />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(websiteSchema)}
+    />
+  </Fragment>
+
+  <Navbar client:load isProjectPage={true} />
+
+  <main class="case-study">
+    <section class="case-hero">
+      <div class="container">
+        <a class="case-back-link" href="/#projects">
+          <span aria-hidden="true">←</span>
+          Back to selected work
+        </a>
+
+        <div class="case-hero-content">
+          <div class="case-hero-copy">
+            <span class="section-label">HOSPITALITY WEBSITE / CASE STUDY</span>
+
+            <h1>
+              Rewards Hotel
+              <span>Hospitality Website Concept</span>
+            </h1>
+
+            <p class="case-hero-description">
+              A digital experience designed to present hotel accommodation
+              and facilities while making guest enquiries more convenient.
+            </p>
+
+            <div class="case-hero-meta">
+              <span class="case-status">Live Concept</span>
+              <span>Frontend Development</span>
+              <span>Hospitality Website</span>
+            </div>
+
+            <div class="case-cta-actions">
+              <a
+                class="case-primary-link"
+                href={liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Visit Live Website <span aria-hidden="true">↗</span>
+              </a>
+              <a class="case-secondary-link" href="/#contact">
+                Discuss a project
+              </a>
+            </div>
+          </div>
+
+          <div class="case-hero-visual">
+            <img
+              src="/images/projects/rewards-hotel.webp"
+              alt="Full-page preview of the Rewards Hotel website concept"
+              fetchpriority="high"
+            />
+            <span class="case-image-label">Hotel Website Concept</span>
+          </div>
+        </div>
+
+        <div class="case-summary">
+          <div>
+            <span class="case-summary-label">PROJECT TYPE</span>
+            <strong>Hospitality Website</strong>
+          </div>
+          <div>
+            <span class="case-summary-label">MY ROLE</span>
+            <strong>Frontend Developer</strong>
+          </div>
+          <div>
+            <span class="case-summary-label">FRAMEWORK</span>
+            <strong>React + Vite</strong>
+          </div>
+          <div>
+            <span class="case-summary-label">ENQUIRIES</span>
+            <strong>WhatsApp Integration</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container case-content-grid">
+        <div class="case-section-heading">
+          <span class="section-label">01 / OVERVIEW</span>
+          <h2>Giving a hospitality business a stronger online presence.</h2>
+        </div>
+
+        <div class="case-section-body">
+          <p>
+            Rewards Hotel is a hospitality website concept developed to
+            demonstrate how a hotel can present its accommodation and
+            facilities through a dedicated online experience.
+          </p>
+          <p>
+            Located at Iboko Lane, Uyo, the hotel was the subject of a
+            website concept focused on helping prospective guests explore
+            its offerings and make enquiries conveniently.
+          </p>
+          <p>
+            The project demonstrates how thoughtful frontend development
+            can help hospitality businesses communicate their offerings
+            and make it easier for potential guests to take the next step.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section case-section-alt">
+      <div class="container">
+        <div class="case-section-heading case-heading-wide">
+          <span class="section-label">02 / WEBSITE EXPERIENCE</span>
+          <h2>Designed around the guest experience.</h2>
+          <p>
+            The concept focuses on presenting useful hotel information
+            and providing a convenient path for prospective guests
+            to make enquiries.
+          </p>
+        </div>
+
+        <div class="case-feature-grid">
+          <article class="case-feature">
+            <span class="case-feature-number">01</span>
+            <h3>Hotel Presentation</h3>
+            <p>
+              Establishes a dedicated online presence for the hotel
+              and introduces its hospitality offering.
+            </p>
+          </article>
+
+          <article class="case-feature">
+            <span class="case-feature-number">02</span>
+            <h3>Accommodation Showcase</h3>
+            <p>
+              Presents accommodation information and visual content
+              to help visitors explore the hotel.
+            </p>
+          </article>
+
+          <article class="case-feature">
+            <span class="case-feature-number">03</span>
+            <h3>Facilities Presentation</h3>
+            <p>
+              Provides space to showcase the hotel's facilities
+              and hospitality amenities.
+            </p>
+          </article>
+
+          <article class="case-feature">
+            <span class="case-feature-number">04</span>
+            <h3>WhatsApp Enquiries</h3>
+            <p>
+              Connects prospective guests to a WhatsApp enquiry flow
+              for convenient direct communication.
+            </p>
+          </article>
+
+          <article class="case-feature">
+            <span class="case-feature-number">05</span>
+            <h3>Responsive Layout</h3>
+            <p>
+              Adapts the website presentation to different screen
+              sizes and devices.
+            </p>
+          </article>
+
+          <article class="case-feature">
+            <span class="case-feature-number">06</span>
+            <h3>Clear Navigation</h3>
+            <p>
+              Organises the experience so visitors can explore
+              the hotel's information with ease.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container case-content-grid">
+        <div class="case-section-heading">
+          <span class="section-label">03 / DESIGN & DEVELOPMENT</span>
+          <h2>Turning a hospitality concept into an interactive website.</h2>
+        </div>
+
+        <div class="case-section-body">
+          <p>
+            The website was developed with React and Vite, using
+            JavaScript and custom CSS to build its interface and
+            responsive layouts.
+          </p>
+          <p>
+            Particular attention was given to presenting hotel information
+            clearly and making the WhatsApp enquiry experience accessible
+            to prospective guests.
+          </p>
+
+          <h3 class="case-subheading">Technology stack</h3>
+          <div class="case-tech-list">
+            {technologies.map((technology) => (
+              <span>{technology}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section case-section-alt">
+      <div class="container case-content-grid">
+        <div class="case-section-heading">
+          <span class="section-label">04 / MY CONTRIBUTION</span>
+          <h2>Developing the website experience from concept to deployment.</h2>
+        </div>
+
+        <div class="case-section-body">
+          <p>
+            I developed the website concept and implemented its frontend
+            experience, focusing on the presentation of the hotel and
+            the guest enquiry journey.
+          </p>
+
+          <ul class="case-contribution-list">
+            <li>
+              <strong>Interface development</strong>
+              <span>
+                Built the website interface using React, JavaScript
+                and CSS.
+              </span>
+            </li>
+            <li>
+              <strong>Responsive implementation</strong>
+              <span>
+                Developed layouts for visitors using desktop,
+                tablet and mobile devices.
+              </span>
+            </li>
+            <li>
+              <strong>Hospitality content presentation</strong>
+              <span>
+                Structured the website to present accommodation
+                and hotel facilities.
+              </span>
+            </li>
+            <li>
+              <strong>WhatsApp enquiry flow</strong>
+              <span>
+                Integrated a direct enquiry experience to help
+                prospective guests contact the hotel.
+              </span>
+            </li>
+            <li>
+              <strong>Deployment</strong>
+              <span>
+                Published the concept online so it can be explored
+                through a live website.
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-cta">
+      <div class="container">
+        <span class="section-label">EXPLORE THE PROJECT</span>
+        <h2>Experience the Rewards Hotel concept.</h2>
+        <p>
+          Explore the website and see how a hospitality business
+          can present its services and connect with prospective guests.
+        </p>
+
+        <div class="case-cta-actions">
+          <a
+            class="case-primary-link"
+            href={liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Visit Live Website <span aria-hidden="true">↗</span>
+          </a>
+          <a class="case-secondary-link" href="/#projects">
+            Explore more work
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer isProjectPage={true} />
+</BaseLayout>

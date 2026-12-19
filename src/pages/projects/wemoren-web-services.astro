@@ -1,0 +1,338 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/layout/Navbar.jsx';
+import Footer from '../../components/layout/Footer.jsx';
+import './wws-edusuite.css';
+
+const title = 'WeMoren Web Services — Website Case Study';
+const description =
+  'Explore the website designed and developed for WeMoren Web Services, showcasing its digital solutions, software products and technology services.';
+
+const liveUrl = 'https://wemoren-website.vercel.app/';
+
+const technologies = [
+  'Astro',
+  'React',
+  'JavaScript',
+  'CSS',
+];
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'WeMoren Web Services',
+  url: liveUrl,
+  description:
+    'A technology company providing web development, software solutions, automation, education and digital services.',
+  author: {
+    '@type': 'Person',
+    name: 'Uwem Umoren',
+    url: 'https://uwem-portf.vercel.app/',
+  },
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalUrl="/projects/wemoren-web-services"
+  ogImage="/images/projects/wemoren-website.webp"
+  ogType="article"
+>
+  <Fragment slot="head">
+    <meta
+      property="og:image:alt"
+      content="WeMoren Web Services official website"
+    />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(websiteSchema)}
+    />
+  </Fragment>
+
+  <Navbar client:load isProjectPage={true} />
+
+  <main class="case-study">
+    <section class="case-hero">
+      <div class="container">
+        <a class="case-back-link" href="/#projects">
+          <span aria-hidden="true">←</span>
+          Back to selected work
+        </a>
+
+        <div class="case-hero-content">
+          <div class="case-hero-copy">
+            <span class="section-label">BUSINESS WEBSITE / CASE STUDY</span>
+
+            <h1>
+              WeMoren Web Services
+              <span>Imagine. Build. Transform.</span>
+            </h1>
+
+            <p class="case-hero-description">
+              Building a digital home for a technology brand focused on
+              turning ideas into practical digital solutions.
+            </p>
+
+            <div class="case-hero-meta">
+              <span class="case-status">Live Website</span>
+              <span>Website Design & Development</span>
+              <span>Business Website</span>
+            </div>
+
+            <div class="case-cta-actions">
+              <a
+                class="case-primary-link"
+                href={liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Visit Live Website <span aria-hidden="true">↗</span>
+              </a>
+              <a class="case-secondary-link" href="/#contact">
+                Discuss a project
+              </a>
+            </div>
+          </div>
+
+          <div class="case-hero-visual">
+            <img
+              src="/images/projects/wemoren-website.webp"
+              alt="Full-page preview of the WeMoren Web Services website"
+              fetchpriority="high"
+            />
+            <span class="case-image-label">Official Business Website</span>
+          </div>
+        </div>
+
+        <div class="case-summary">
+          <div>
+            <span class="case-summary-label">PROJECT TYPE</span>
+            <strong>Business Website</strong>
+          </div>
+          <div>
+            <span class="case-summary-label">MY ROLE</span>
+            <strong>Design & Development</strong>
+          </div>
+          <div>
+            <span class="case-summary-label">FRAMEWORK</span>
+            <strong>Astro</strong>
+          </div>
+          <div>
+            <span class="case-summary-label">INTERFACE</span>
+            <strong>React + CSS</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container case-content-grid">
+        <div class="case-section-heading">
+          <span class="section-label">01 / OVERVIEW</span>
+          <h2>A digital home for a growing technology brand.</h2>
+        </div>
+
+        <div class="case-section-body">
+          <p>
+            WeMoren Web Services is a technology business focused on building
+            digital experiences, software products and practical technology
+            solutions.
+          </p>
+          <p>
+            The website was developed to establish a professional online
+            presence for the company, communicate its capabilities and make
+            its services and products accessible to potential clients.
+          </p>
+          <p>
+            Its brand philosophy is simple:
+            <strong>
+              We turn ideas into technology and technology into possibilities.
+            </strong>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section case-section-alt">
+      <div class="container">
+        <div class="case-section-heading case-heading-wide">
+          <span class="section-label">02 / WEBSITE STRUCTURE</span>
+          <h2>Designed to communicate the business clearly.</h2>
+          <p>
+            The website brings the company's identity, services and products
+            together in one organised experience.
+          </p>
+        </div>
+
+        <div class="case-feature-grid">
+          <article class="case-feature">
+            <span class="case-feature-number">01</span>
+            <h3>Company Presentation</h3>
+            <p>
+              Introduces the company, its identity, philosophy and approach
+              to delivering technology solutions.
+            </p>
+          </article>
+
+          <article class="case-feature">
+            <span class="case-feature-number">02</span>
+            <h3>Service Showcase</h3>
+            <p>
+              Presents the company's web development, software, automation,
+              education and Google Business Profile Management services.
+            </p>
+          </article>
+
+          <article class="case-feature">
+            <span class="case-feature-number">03</span>
+            <h3>Product Presentation</h3>
+            <p>
+              Provides a dedicated space to introduce software products,
+              including the WWS-EduSuite school management platform.
+            </p>
+          </article>
+
+          <article class="case-feature">
+            <span class="case-feature-number">04</span>
+            <h3>Service Information</h3>
+            <p>
+              Uses dedicated service pages to explain the company's
+              offerings in more detail.
+            </p>
+          </article>
+
+          <article class="case-feature">
+            <span class="case-feature-number">05</span>
+            <h3>Contact Experience</h3>
+            <p>
+              Gives prospective clients a direct way to make enquiries
+              about the company's services and products.
+            </p>
+          </article>
+
+          <article class="case-feature">
+            <span class="case-feature-number">06</span>
+            <h3>Responsive Interface</h3>
+            <p>
+              Presents the company's information through a responsive
+              interface designed for different screen sizes.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container case-content-grid">
+        <div class="case-section-heading">
+          <span class="section-label">03 / DESIGN & DEVELOPMENT</span>
+          <h2>Creating a consistent digital brand experience.</h2>
+        </div>
+
+        <div class="case-section-body">
+          <p>
+            The website was built around a clear presentation of the
+            company's identity and offerings. Its structure separates
+            company information, services, products and contact details
+            so visitors can find relevant information easily.
+          </p>
+          <p>
+            Astro provides the website framework, while React supports
+            interactive interface components. Custom CSS handles the
+            visual presentation and responsive layouts.
+          </p>
+
+          <h3 class="case-subheading">Technology stack</h3>
+          <div class="case-tech-list">
+            {technologies.map((technology) => (
+              <span>{technology}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section case-section-alt">
+      <div class="container case-content-grid">
+        <div class="case-section-heading">
+          <span class="section-label">04 / MY CONTRIBUTION</span>
+          <h2>Building the company's online presence.</h2>
+        </div>
+
+        <div class="case-section-body">
+          <p>
+            I handled the website's design and development, translating
+            the company's identity and service offerings into a structured
+            online experience.
+          </p>
+
+          <ul class="case-contribution-list">
+            <li>
+              <strong>Website architecture</strong>
+              <span>
+                Organised the website into clear pages for company
+                information, services, products and enquiries.
+              </span>
+            </li>
+            <li>
+              <strong>Frontend development</strong>
+              <span>
+                Built the website interface using Astro, React,
+                JavaScript and CSS.
+              </span>
+            </li>
+            <li>
+              <strong>Responsive implementation</strong>
+              <span>
+                Developed layouts that adapt to desktop, tablet
+                and mobile screen sizes.
+              </span>
+            </li>
+            <li>
+              <strong>Product and service presentation</strong>
+              <span>
+                Created dedicated sections and pages to communicate
+                the company's offerings.
+              </span>
+            </li>
+            <li>
+              <strong>Website deployment</strong>
+              <span>
+                Published the website online to make the company's
+                digital presence publicly accessible.
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-cta">
+      <div class="container">
+        <span class="section-label">EXPLORE THE PROJECT</span>
+        <h2>See WeMoren Web Services in action.</h2>
+        <p>
+          Visit the live website to explore the company's services,
+          products and digital presence.
+        </p>
+
+        <div class="case-cta-actions">
+          <a
+            class="case-primary-link"
+            href={liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Visit Live Website <span aria-hidden="true">↗</span>
+          </a>
+          <a class="case-secondary-link" href="/#projects">
+            Explore more work
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer isProjectPage={true} />
+</BaseLayout>

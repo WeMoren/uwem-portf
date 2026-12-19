@@ -1,5 +1,12 @@
+
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, Code2, Layers3, X, ZoomIn } from 'lucide-react';
+import {
+  ArrowUpRight,
+  Code2,
+  Layers3,
+  X,
+  ZoomIn,
+} from 'lucide-react';
 import './Projects.css';
 
 const technologies = [
@@ -28,6 +35,42 @@ const projectScreenshots = [
     src: '/images/projects/wws-edusuite/subscriptions.png',
     alt: 'WWS-EduSuite subscription management interface',
     label: 'Subscription Management',
+  },
+];
+
+const additionalProjects = [
+  {
+    name: 'WeMoren Web Services',
+    category: 'BUSINESS WEBSITE',
+    description:
+      'The official digital home of WeMoren Web Services, presenting the company, its web development services, software products and digital capabilities.',
+    image: '/images/projects/wemoren-website.webp',
+    alt: 'Full-page screenshot of the WeMoren Web Services website',
+    technologies: ['Astro', 'React', 'JavaScript', 'CSS'],
+    url: 'https://wemoren-website.vercel.app/',
+    caseStudy: '/projects/wemoren-web-services',
+  },
+  {
+    name: 'Rewards Hotel',
+    category: 'HOSPITALITY WEBSITE',
+    description:
+      'A responsive hotel website concept designed to showcase hospitality offerings and give prospective guests a convenient WhatsApp enquiry experience.',
+    image: '/images/projects/rewards-hotel.webp',
+    alt: 'Full-page screenshot of the Rewards Hotel website',
+    technologies: ['React', 'Vite', 'JavaScript', 'CSS'],
+    url: 'https://rewards-hotel.vercel.app/',
+    caseStudy: '/projects/rewards-hotel',
+  },
+  {
+    name: 'Developer DNA',
+    category: 'DEVELOPER TOOL',
+    description:
+      'An interactive developer tool that uses GitHub data to explore developer profiles and repositories, bringing useful profile insights into one interface.',
+    image: '/images/projects/developer-dna.webp',
+    alt: 'Full-page screenshot of the Developer DNA application',
+    technologies: ['React', 'JavaScript', 'GitHub API', 'CSS'],
+    url: 'https://developer-dna-tau.vercel.app/',
+    caseStudy: '/projects/developer-dna',
   },
 ];
 
@@ -69,6 +112,7 @@ const Projects = () => {
           </p>
         </div>
 
+        {/* Featured SaaS project */}
         <article className="featured-project">
           <div className="featured-project-top">
             <div className="featured-project-intro">
@@ -176,11 +220,87 @@ const Projects = () => {
             </div>
           </div>
         </article>
+
+        {/* Additional selected projects */}
+        <div className="additional-projects-heading">
+          <span className="section-label">MORE SELECTED PROJECTS</span>
+          <h3>More things I've built.</h3>
+          <p>
+            Different challenges, different industries, and practical
+            applications of modern web technologies.
+          </p>
+        </div>
+
+        <div className="additional-projects-grid">
+          {additionalProjects.map((project) => (
+            <article className="additional-project-card" key={project.name}>
+              <button
+                type="button"
+                className="additional-project-image project-image-button"
+                onClick={() =>
+                  setSelectedImage({
+                    src: project.image,
+                    alt: project.alt,
+                    label: project.name,
+                    fullPage: true,
+                  })
+                }
+                aria-label={`View full-page ${project.name} screenshot`}
+              >
+                <img
+                  src={project.image}
+                  alt={project.alt}
+                  loading="lazy"
+                />
+                <span className="additional-project-zoom">
+                  <ZoomIn size={20} />
+                  View full page
+                </span>
+              </button>
+
+              <div className="additional-project-content">
+                <span className="additional-project-category">
+                  {project.category}
+                </span>
+
+                <h4>{project.name}</h4>
+
+                <p>{project.description}</p>
+
+                <div className="project-tags">
+                  {project.technologies.map((technology) => (
+                    <span className="project-tag" key={technology}>
+                      {technology}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="additional-project-links">
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="project-contact-link"
+                  >
+                    Live website <ArrowUpRight size={17} />
+                  </a>
+
+                  <a
+                    href={project.caseStudy}
+                    className="project-contact-link"
+                  >
+                    Case study <ArrowUpRight size={17} />
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
 
       {selectedImage && (
         <div
-          className="project-lightbox"
+          className={`project-lightbox${selectedImage.fullPage ? ' project-lightbox-full-page' : ''}`}
           role="dialog"
           aria-modal="true"
           aria-label={selectedImage.label}
@@ -196,7 +316,7 @@ const Projects = () => {
           </button>
 
           <div
-            className="project-lightbox-content"
+            className={`project-lightbox-content${selectedImage.fullPage ? ' full-page' : ''}`}
             onClick={(event) => event.stopPropagation()}
           >
             <img src={selectedImage.src} alt={selectedImage.alt} />
