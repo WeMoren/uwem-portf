@@ -1,0 +1,456 @@
+
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/layout/Navbar.jsx';
+import Footer from '../../components/layout/Footer.jsx';
+import './wws-edusuite.css';
+
+const title = 'DeadLink Rescue — Full-Stack Developer Tool Case Study';
+const description =
+  'Explore DeadLink Rescue, a full-stack website link monitoring tool built with React, Node.js and Express to identify broken links, affected pages and potential fixes.';
+
+const liveUrl = 'https://deadlink-rescue.vercel.app/';
+const githubUrl = 'https://github.com/WeMoren/deadlink-rescue';
+
+const technologies = [
+  'React',
+  'Vite',
+  'JavaScript',
+  'Node.js',
+  'Express',
+  'REST API',
+  'Cheerio',
+  'Axios',
+  'ipaddr.js',
+];
+
+const softwareSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'DeadLink Rescue',
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'Web',
+  description:
+    'A website link monitoring tool that scans public websites, identifies broken links and affected pages, and generates downloadable reports.',
+  author: {
+    '@type': 'Person',
+    name: 'Uwem Umoren',
+    url: 'https://uwem-portf.vercel.app/',
+  },
+  programmingLanguage: 'JavaScript',
+  url: liveUrl,
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalUrl="/projects/deadlink-rescue"
+  ogImage="/images/projects/deadlink-rescue.webp"
+  ogType="article"
+>
+  <Fragment slot="head">
+    <meta
+      property="og:image:alt"
+      content="DeadLink Rescue website link monitoring application"
+    />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(softwareSchema)}
+    />
+  </Fragment>
+
+  <Navbar client:load isProjectPage={true} />
+
+  <main class="case-study">
+    <section class="case-hero">
+      <div class="container">
+        <a class="case-back-link" href="/#projects">
+          <span aria-hidden="true">←</span>
+          Back to selected work
+        </a>
+
+        <div class="case-hero-content">
+          <div class="case-hero-copy">
+            <span class="section-label">DEVELOPER TOOL / CASE STUDY</span>
+
+            <h1>
+              DeadLink Rescue
+              <span>Find. Fix. Maintain.</span>
+            </h1>
+
+            <p class="case-hero-description">
+              A full-stack website link monitoring tool that helps
+              website owners and developers discover broken links,
+              identify affected pages and generate actionable reports.
+            </p>
+
+            <div class="case-hero-meta">
+              <span class="case-status">Live Application</span>
+              <span>Full-Stack Development</span>
+              <span>Codyza Bounty Project</span>
+            </div>
+
+            <div class="case-cta-actions">
+              <a
+                class="case-primary-link"
+                href={liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Visit Live Website <span aria-hidden="true">↗</span>
+              </a>
+              <a
+                class="case-secondary-link"
+                href={githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View GitHub <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="case-hero-visual">
+            <img
+              src="/images/projects/deadlink-rescue.webp"
+              alt="Full-page preview of the DeadLink Rescue application"
+              fetchpriority="high"
+            />
+            <span class="case-image-label">DeadLink Rescue Interface</span>
+          </div>
+        </div>
+
+        <div class="case-summary">
+          <div>
+            <span class="case-summary-label">PROJECT TYPE</span>
+            <strong>Developer Tool</strong>
+          </div>
+          <div>
+            <span class="case-summary-label">MY ROLE</span>
+            <strong>Full-Stack Developer</strong>
+          </div>
+          <div>
+            <span class="case-summary-label">FRONTEND</span>
+            <strong>React + Vite</strong>
+          </div>
+          <div>
+            <span class="case-summary-label">BACKEND</span>
+            <strong>Node.js + Express</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container case-content-grid">
+        <div class="case-section-heading">
+          <span class="section-label">01 / OVERVIEW</span>
+          <h2>Finding broken links before visitors do.</h2>
+        </div>
+
+        <div class="case-section-body">
+          <p>
+            DeadLink Rescue is a full-stack website link monitoring
+            application designed to help website owners and developers
+            identify broken links across public websites.
+          </p>
+          <p>
+            Broken links can interrupt navigation, create frustrating
+            user experiences and make website maintenance more difficult.
+            Finding them manually across multiple pages can also be time-consuming.
+          </p>
+          <p>
+            The application automates this process by crawling a website,
+            checking discovered links, identifying affected pages and
+            presenting the results in an organised report.
+          </p>
+          <p>
+            Developed as a Codyza bounty project, DeadLink Rescue brings
+            together a React frontend and an Express-powered backend
+            scanning engine.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section case-section-alt">
+      <div class="container">
+        <div class="case-section-heading case-heading-wide">
+          <span class="section-label">02 / APPLICATION FEATURES</span>
+          <h2>A practical workflow for website maintenance.</h2>
+          <p>
+            From website scanning to downloadable reports, the application
+            makes broken-link discovery easier to manage.
+          </p>
+        </div>
+
+        <div class="case-feature-grid">
+          <article class="case-feature">
+            <span class="case-feature-number">01</span>
+            <h3>Website Crawling</h3>
+            <p>
+              Scan public websites and discover links across
+              the pages included in a scan.
+            </p>
+          </article>
+
+          <article class="case-feature">
+            <span class="case-feature-number">02</span>
+            <h3>Broken Link Detection</h3>
+            <p>
+              Check discovered links and identify broken destinations,
+              including common HTTP error responses.
+            </p>
+          </article>
+
+          <article class="case-feature">
+            <span class="case-feature-number">03</span>
+            <h3>Affected Page Identification</h3>
+            <p>
+              Show which website pages contain broken links,
+              making it easier to locate where attention is needed.
+            </p>
+          </article>
+
+          <article class="case-feature">
+            <span class="case-feature-number">04</span>
+            <h3>Fix Suggestions</h3>
+            <p>
+              Present practical suggestions to help users investigate
+              and resolve detected link problems.
+            </p>
+          </article>
+
+          <article class="case-feature">
+            <span class="case-feature-number">05</span>
+            <h3>CSV Export</h3>
+            <p>
+              Export scan results into a downloadable CSV report
+              for further review and website maintenance.
+            </p>
+          </article>
+
+          <article class="case-feature">
+            <span class="case-feature-number">06</span>
+            <h3>Scan Feedback</h3>
+            <p>
+              Provide loading, result and error states that help users
+              understand the progress and outcome of a scan.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container case-content-grid">
+        <div class="case-section-heading">
+          <span class="section-label">03 / TECHNICAL IMPLEMENTATION</span>
+          <h2>A frontend connected to a security-conscious scanning engine.</h2>
+        </div>
+
+        <div class="case-section-body">
+          <p>
+            DeadLink Rescue separates its user interface from its
+            scanning operations. The React frontend communicates
+            with a Node.js and Express backend through a REST API.
+          </p>
+
+          <div class="architecture-flow" aria-label="Application architecture">
+            <div>
+              <span>01</span>
+              <strong>User Input</strong>
+              <p>Website URL</p>
+            </div>
+            <span class="architecture-arrow" aria-hidden="true">→</span>
+            <div>
+              <span>02</span>
+              <strong>Frontend</strong>
+              <p>React + Vite</p>
+            </div>
+            <span class="architecture-arrow" aria-hidden="true">→</span>
+            <div>
+              <span>03</span>
+              <strong>REST API</strong>
+              <p>Express Server</p>
+            </div>
+            <span class="architecture-arrow" aria-hidden="true">→</span>
+            <div>
+              <span>04</span>
+              <strong>Scanner</strong>
+              <p>Link Analysis</p>
+            </div>
+          </div>
+
+          <p>
+            The backend coordinates website crawling, link extraction
+            and HTTP status checks. Cheerio is used to parse page content,
+            while the scanning services organise discovered links and
+            identify affected pages.
+          </p>
+
+          <h3 class="case-subheading">Security and URL validation</h3>
+
+          <p>
+            Since the application makes outbound requests to user-supplied
+            URLs, the backend includes safeguards designed to reduce
+            server-side request forgery (SSRF) risks.
+          </p>
+
+          <p>
+            These safeguards include HTTP and HTTPS protocol validation,
+            rejection of embedded URL credentials, checks against
+            localhost and private network addresses, and DNS resolution
+            validation before outbound requests.
+          </p>
+
+          <h3 class="case-subheading">Automated backend testing</h3>
+
+          <p>
+            The backend includes automated tests using Node.js's built-in
+            test runner. The test suite covers URL safety, link-checking
+            responses and the website scanning workflow, with 19 passing
+            tests during development.
+          </p>
+
+          <h3 class="case-subheading">Technology stack</h3>
+          <div class="case-tech-list">
+            {technologies.map((technology) => (
+              <span>{technology}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section case-section-alt">
+      <div class="container case-content-grid">
+        <div class="case-section-heading">
+          <span class="section-label">04 / MY CONTRIBUTION</span>
+          <h2>Building the complete application from interface to backend.</h2>
+        </div>
+
+        <div class="case-section-body">
+          <p>
+            I developed DeadLink Rescue across the frontend and backend,
+            connecting the user experience to the underlying website
+            scanning services.
+          </p>
+
+          <ul class="case-contribution-list">
+            <li>
+              <strong>Frontend development</strong>
+              <span>
+                Built the React interface, including URL submission,
+                scan feedback and the presentation of results.
+              </span>
+            </li>
+            <li>
+              <strong>REST API development</strong>
+              <span>
+                Developed the Express backend to receive scan requests
+                and coordinate the scanning workflow.
+              </span>
+            </li>
+            <li>
+              <strong>Scanning engine</strong>
+              <span>
+                Implemented website crawling, link extraction,
+                status checking and affected-page reporting.
+              </span>
+            </li>
+            <li>
+              <strong>Security safeguards</strong>
+              <span>
+                Implemented URL validation and network-address
+                protections for outbound scanning requests.
+              </span>
+            </li>
+            <li>
+              <strong>Automated testing</strong>
+              <span>
+                Created backend tests covering request safety,
+                link-checking behaviour and scanning functionality.
+              </span>
+            </li>
+            <li>
+              <strong>Deployment and documentation</strong>
+              <span>
+                Prepared the application for deployment and documented
+                setup, API usage, security and testing.
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container case-content-grid">
+        <div class="case-section-heading">
+          <span class="section-label">05 / ENGINEERING FOCUS</span>
+          <h2>Building useful automation with security in mind.</h2>
+        </div>
+
+        <div class="case-section-body">
+          <p>
+            One of the central engineering challenges was handling
+            outbound requests safely. A website scanner accepts URLs
+            from users and makes network requests on their behalf,
+            so input validation and destination checks are important.
+          </p>
+          <p>
+            Another challenge was coordinating multiple scanning
+            operations while keeping the results organised. The backend
+            uses batched link checking to process discovered links
+            efficiently and tracks the pages associated with each result.
+          </p>
+          <p>
+            Automated tests helped verify important behaviours,
+            including rejected destinations, HTTP response handling,
+            duplicate links and crawl limits.
+          </p>
+          <p>
+            The project provided practical experience in full-stack
+            development, backend security, asynchronous operations,
+            automated testing and building a complete developer tool.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-cta">
+      <div class="container">
+        <span class="section-label">EXPLORE THE PROJECT</span>
+        <h2>Find broken links before your visitors do.</h2>
+        <p>
+          Try DeadLink Rescue or explore the source code to see
+          how the application brings website crawling, link analysis
+          and security-focused backend development together.
+        </p>
+
+        <div class="case-cta-actions">
+          <a
+            class="case-primary-link"
+            href={liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Visit Live Website <span aria-hidden="true">↗</span>
+          </a>
+          <a
+            class="case-secondary-link"
+            href={githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View GitHub <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer isProjectPage={true} />
+</BaseLayout>

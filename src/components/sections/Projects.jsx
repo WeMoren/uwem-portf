@@ -72,6 +72,17 @@ const additionalProjects = [
     url: 'https://developer-dna-tau.vercel.app/',
     caseStudy: '/projects/developer-dna',
   },
+    {
+    name: 'DeadLink Rescue',
+    category: 'DEVELOPER TOOL',
+    description:
+      'A full-stack website link monitoring tool that scans public websites, detects broken links, identifies affected pages and generates downloadable reports, with security-focused URL validation.',
+    image: '/images/projects/deadlink-rescue.webp',
+    alt: 'Full-page screenshot of the DeadLink Rescue application',
+    technologies: ['React', 'Node.js', 'Express', 'REST API', 'Cheerio'],
+    url: 'https://deadlink-rescue.vercel.app/',
+    caseStudy: '/projects/deadlink-rescue',
+  },
 ];
 
 const Projects = () => {
