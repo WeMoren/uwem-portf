@@ -76,7 +76,7 @@ const Contact = () => {
       details,
     ].join('\n');
 
-    const whatsappUrl = `https://wa.me/2349022865280?text=${encodeURIComponent(message)}`;
+    const whatsappUrl = `https://wa.me/2347075822810?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
   };
 

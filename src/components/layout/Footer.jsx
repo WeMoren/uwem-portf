@@ -20,7 +20,7 @@ const whatsappMessage = encodeURIComponent(
   "Hello Uwem, I visited your portfolio and would like to discuss a potential project or opportunity with you."
 );
 
-const whatsappUrl = `https://wa.me/2349022865280?text=${whatsappMessage}`;
+const whatsappUrl = `https://wa.me/2347075822810?text=${whatsappMessage}`;
 
 const Footer = ({ isProjectPage = false }) => {
   const currentYear = new Date().getFullYear();
